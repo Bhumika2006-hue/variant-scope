@@ -1,59 +1,69 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #fafafa;
-  --color-foreground: #1a1a2e;
+  --color-background: #f5f8f8;
+  --color-foreground: #0f1a1e;
 
   --color-card: #ffffff;
-  --color-card-foreground: #1a1a2e;
+  --color-card-foreground: #0f1a1e;
 
-  --color-primary: #2563eb;
+  --color-primary: #0a8f85;
   --color-primary-foreground: #ffffff;
 
-  --color-secondary: #f1f5f9;
-  --color-secondary-foreground: #334155;
+  --color-secondary: #e7f1f0;
+  --color-secondary-foreground: #2f4b49;
 
-  --color-muted: #f8fafc;
-  --color-muted-foreground: #64748b;
+  --color-muted: #eef4f3;
+  --color-muted-foreground: #5c7876;
 
-  --color-border: #e2e8f0;
-  --color-ring: #2563eb;
+  --color-border: #d7e5e3;
+  --color-ring: #0a8f85;
 
-  --color-gradient-start: #f0f9ff;
-  --color-gradient-mid: #faf5ff;
-  --color-gradient-end: #f0fdf4;
+  --color-gradient-start: #f5f8f8;
+  --color-gradient-mid: #e7f6f2;
+  --color-gradient-end: #f5f8f8;
 
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-base-a: #4fae2f;
+  --color-base-t: #d1901c;
+  --color-base-g: #0a8f85;
+  --color-base-c: #c23d75;
+
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  --radius-sm: 0.375rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.875rem;
 }
 
 .dark {
-  --color-background: #0f172a;
-  --color-foreground: #f1f5f9;
+  --color-background: #080c11;
+  --color-foreground: #dcecea;
 
-  --color-card: #1e293b;
-  --color-card-foreground: #f1f5f9;
+  --color-card: #0f151c;
+  --color-card-foreground: #dcecea;
 
-  --color-primary: #3b82f6;
-  --color-primary-foreground: #ffffff;
+  --color-primary: #2ee6c8;
+  --color-primary-foreground: #052420;
 
-  --color-secondary: #1e293b;
-  --color-secondary-foreground: #cbd5e1;
+  --color-secondary: #141c25;
+  --color-secondary-foreground: #a8bdbb;
 
-  --color-muted: #1e293b;
-  --color-muted-foreground: #94a3b8;
+  --color-muted: #111820;
+  --color-muted-foreground: #61807d;
 
-  --color-border: #334155;
-  --color-ring: #3b82f6;
+  --color-border: #1d2831;
+  --color-ring: #2ee6c8;
 
-  --color-gradient-start: #0f172a;
-  --color-gradient-mid: #1e1b4b;
-  --color-gradient-end: #0f172a;
+  --color-gradient-start: #080c11;
+  --color-gradient-mid: #0c1720;
+  --color-gradient-end: #080c11;
+
+  --color-base-a: #7ee081;
+  --color-base-t: #f0b429;
+  --color-base-g: #2ee6c8;
+  --color-base-c: #f472b6;
 }
 
 * {
@@ -66,4 +76,29 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Decorative nucleotide sequence track — replaces generic gradient blobs */
+.basepair-track {
+  display: flex;
+  height: 5px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 999px;
+}
+.basepair-track span {
+  flex: 1 0 auto;
+  width: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-secondary);
+  border-radius: 3px;
 }

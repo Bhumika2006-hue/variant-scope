@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
-  FlaskConical,
   Dna,
   Activity,
   ArrowRight,
@@ -20,6 +19,7 @@ import { auth } from "@/lib/firebase";
 import { predictVariant } from "@/lib/api";
 import type { PredictionResult } from "@/types";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { Logo } from "@/components/Logo";
 
 const EXAMPLE_SEQUENCES = [
   { label: "TP53 (p53 tumor suppressor)", seq: "MEEPQSDPSVEPPLSQETFSDLWKLLPENNVLSPLPSQAMDDLMLSPDDIEQWFTEDPGPDEAPRMPEAAPPVAPAPAAPTPAAPAPAPSWPLSSSVPSQKTYQGSYGFRLGFLHSGTAKSVTCTYSPALNKMFCQLAKTCPVQLWVDSTPPPGTRVRAMAIYKQSQHMTEVVRRCPHHERCSDSDGLAPPQHLIRVEGNLRVEYLDDRNTFRHSVVVPYEPPEVGSDCTTIHYNYMCNSSCMGGMNRRPILTIITLEDSSGNLLGRNSFEVRVCACPGRDRRTEEENLRKKGEPHHELPPGSTKRALPNNT" },
@@ -86,11 +86,8 @@ export default function PredictPage() {
       </div>
 
       <nav className="relative z-10 flex items-center justify-between border-b border-border px-6 py-4 sm:px-8">
-        <Link href="/" className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
-            <FlaskConical className="h-4 w-4 text-primary-foreground" />
-          </div>
-          <span className="text-lg font-bold tracking-tight">VariantScope</span>
+        <Link href="/">
+          <Logo />
         </Link>
         <div className="flex items-center gap-3">
           <ThemeToggle />
@@ -116,7 +113,7 @@ export default function PredictPage() {
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 lg:flex-row">
           <div className="flex-1 space-y-6">
             <div>
-              <h1 className="text-2xl font-bold tracking-tight">Variant Effect Prediction</h1>
+              <h1 className="text-2xl font-bold tracking-tight text-foreground">Variant Effect Prediction</h1>
               <p className="mt-1 text-sm text-muted-foreground">
                 Enter a protein or DNA sequence to predict variant pathogenicity using our dual-engine framework.
               </p>

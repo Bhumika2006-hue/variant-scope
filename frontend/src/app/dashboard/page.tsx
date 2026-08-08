@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
-  FlaskConical,
   History,
   LogOut,
   Loader2,
@@ -13,11 +12,11 @@ import {
   CheckCircle2,
   ArrowRight,
   Clock,
-  User,
 } from "lucide-react";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { Logo } from "@/components/Logo";
 import type { PredictionResult } from "@/types";
 
 export default function DashboardPage() {
@@ -74,11 +73,8 @@ export default function DashboardPage() {
       </div>
 
       <nav className="relative z-10 flex items-center justify-between border-b border-border px-6 py-4 sm:px-8">
-        <Link href="/" className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
-            <FlaskConical className="h-4 w-4 text-primary-foreground" />
-          </div>
-          <span className="text-lg font-bold tracking-tight">VariantScope</span>
+        <Link href="/">
+          <Logo />
         </Link>
         <div className="flex items-center gap-3">
           <ThemeToggle />
